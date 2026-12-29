@@ -1,0 +1,103 @@
+      <p class="section-sub">Focused exclusively on localities under PIN code 562125.</p>
+      <div class="pills">
+        <span class="pill">Sarjapur</span>
+        <span class="pill">Somapura</span>
+        <span class="pill">Yamare</span>
+        <span class="pill">Chikkadunnasandra</span>
+        <span class="pill">S. Medihalli</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="section-alt">
+    <div class="container">
+      <h2 class="section-title">Quick WhatsApp Booking</h2>
+      <p class="section-sub">Choose your service and locality to generate and send your booking message.</p>
+      <div class="booking-box">
+        <div>
+          <label for="service">Service Type</label>
+          <select id="service" onchange="updateMessage()">
+            <option value="1BHK Deep Cleaning (₹2,699+)">1BHK Deep Cleaning (₹2,699+)</option>
+            <option value="2BHK Deep Cleaning (₹3,799+)">2BHK Deep Cleaning (₹3,799+)</option>
+            <option value="Kitchen Deep Cleaning (₹899+)">Kitchen Deep Cleaning (₹899+)</option>
+            <option value="Bathroom Deep Cleaning (₹599+)">Bathroom Deep Cleaning (₹599+)</option>
+            <option value="Sofa Cleaning (Custom Quote)">Sofa Cleaning (Custom Quote)</option>
+          </select>
+
+          <label for="area">Locality (PIN 562125)</label>
+          <select id="area" onchange="updateMessage()">
+            <option value="Sarjapur">Sarjapur</option>
+            <option value="Somapura">Somapura</option>
+            <option value="Yamare">Yamare</option>
+            <option value="Chikkadunnasandra">Chikkadunnasandra</option>
+            <option value="S. Medihalli">S. Medihalli</option>
+          </select>
+
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date" onchange="updateMessage()" />
+        </div>
+
+        <div>
+          <label>Message Preview</label>
+          <div id="msgPreview" class="preview-box"></div>
+          <div class="action-row">
+            <a id="waLink" class="btn btn-cyan" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <button type="button" class="btn btn-outline" onclick="copyMessage()">Copy Message</button>
+          </div>
+          <div id="statusMsg" class="status-msg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong>SparkNest Home Cleaning</strong> • PIN 562125 (Sarjapur, Somapura, Yamare, Chikkadunnasandra, S. Medihalli)
+      </div>
+      <div>
+        <a href="tel:+916900101711">Call: 69001 01711</a> •
+        <a href="https://wa.me/916900101711" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="float-wa" href="https://wa.me/916900101711?text=Hi%20SparkNest%2C%20I%20need%20a%20cleaning%20quote." target="_blank" rel="noopener">WhatsApp</a>
+
+  <script>
+    function buildMessage() {
+      const service = document.getElementById('service').value;
+      const area = document.getElementById('area').value;
+      const date = document.getElementById('date').value || 'Flexible';
+      return `Hello SparkNest Home Cleaning,
+Service: ${service}
+Area: ${area} (PIN 562125)
+Preferred Date: ${date}
+Please share slot availability.`;
+    }
+
+    function updateMessage() {
+      const msg = buildMessage();
+      document.getElementById('msgPreview').textContent = msg;
+      document.getElementById('waLink').href = `https://wa.me/916900101711?text=${encodeURIComponent(msg)}`;
+    }
+
+    function selectService(serviceName) {
+      document.getElementById('service').value = serviceName;
+      updateMessage();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyMessage() {
+      const msg = buildMessage();
+      navigator.clipboard.writeText(msg).then(() => {
+        document.getElementById('statusMsg').textContent = 'Message copied!';
+      }).catch(() => {
+        document.getElementById('statusMsg').textContent = 'Copy manually from the preview box.';
+      });
+    }
+
+    updateMessage();
+  </script>
+</body>
+</html>
